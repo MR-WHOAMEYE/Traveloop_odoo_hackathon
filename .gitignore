@@ -191,3 +191,5 @@ cython_debug/
 
 
 
+
+/src/generated/prisma

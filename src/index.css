@@ -1,0 +1,75 @@
+@import "tailwindcss";
+@import "maplibre-gl/dist/maplibre-gl.css";
+
+@theme {
+  /* ─── Dark tokens (default) ─── */
+  --color-bg-primary: #0F0F0F;
+  --color-bg-secondary: #181818;
+  --color-bg-tertiary: #2B2B2B;
+  --color-border-subtle: #3A3A3A;
+  --color-border-active: #525252;
+  --color-text-primary: #F3F4F6;
+  --color-text-secondary: #A1A1AA;
+  --color-text-muted: #71717A;
+  --color-accent-primary: #38BDF8;
+  --color-accent-ai: #A78BFA;
+  --color-accent-danger: #F87171;
+
+  /* ─── Light tokens (override via .light class) ─── */
+  --color-light-bg-primary: #F3EDE1;
+  --color-light-bg-secondary: #EDE6D6;
+  --color-light-bg-tertiary: #E5DCC8;
+  --color-light-border-subtle: #D4C9B0;
+  --color-light-border-active: #A89B7A;
+  --color-light-text-primary: #1A1A1A;
+  --color-light-text-secondary: #4A4A4A;
+  --color-light-text-muted: #8A7E6B;
+  --color-light-accent-primary: #2563EB;
+  --color-light-accent-ai: #7C3AED;
+  --color-light-accent-danger: #DC2626;
+
+  /* Derived tokens */
+  --color-accent-ai-glow: rgba(167, 139, 250, 0.15);
+  --color-map-route: #3B82F6;
+  --color-map-marker: #F43F5E;
+  --color-glass: rgba(15, 15, 15, 0.75); /* warm glass */
+  --color-overlay: rgba(0, 0, 0, 0.65);  /* pure black reserved for overlays */
+
+  /* Shared */
+  --font-sans: "Inter", "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+/* ─── Theme application ─── */
+:root {
+  --background: var(--color-bg-primary);
+  --foreground: var(--color-text-primary);
+  color-scheme: dark;
+}
+
+/* Light mode override — applied by CurtainThemeToggle via class toggle */
+.light {
+  --color-bg-primary: var(--color-light-bg-primary);
+  --color-bg-secondary: var(--color-light-bg-secondary);
+  --color-bg-tertiary: var(--color-light-bg-tertiary);
+  --color-border-subtle: var(--color-light-border-subtle);
+  --color-border-active: var(--color-light-border-active);
+  --color-text-primary: var(--color-light-text-primary);
+  --color-text-secondary: var(--color-light-text-secondary);
+  --color-text-muted: var(--color-light-text-muted);
+  --color-accent-primary: var(--color-light-accent-primary);
+  --color-accent-ai: var(--color-light-accent-ai);
+  --color-accent-danger: var(--color-light-accent-danger);
+  
+  --color-glass: rgba(243, 237, 225, 0.75); /* light warm glass */
+  
+  color-scheme: light;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
